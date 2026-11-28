@@ -6,6 +6,7 @@
   display: flex;
   gap: 10px;
   padding-left: 1%;
+  margin-right: 20px;
 
   @include breakpoints.medium {
     gap: 20px;

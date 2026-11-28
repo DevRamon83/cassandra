@@ -1,13 +1,11 @@
 @use "./breakpoints";
 
 nav {
-  grid-column: 1 / -1;
   display: flex;
   flex-direction: row;
-  justify-content: flex-start;
-  gap: 20px;
+  justify-content: space-evenly;
   align-items: center;
-  padding: 4vh;
+  padding: 15px 0;
   background-color: dimgray;
   position: fixed;
   z-index: 100;
@@ -16,13 +14,13 @@ nav {
   width: 100%;
 
   @include breakpoints.medium {
-    grid-column: 1 / 2;
     flex-direction: column;
     background-color: transparent;
-    position: unset;
     gap: 40px;
     border-bottom: 0;
-    padding: 4vh 0;
+    padding: 33px 0;
+    width: unset;
+    left: 2%;
   }
 }
 
