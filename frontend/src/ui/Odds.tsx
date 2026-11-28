@@ -26,7 +26,7 @@ export default function Odds({
         onChange={(e) => oddHandler(uuid, e.target.value)}
       />
       <button type="button" onClick={() => removeHandler(uuid)}>
-        <img src="/trash.svg" />
+        <img src="/icons/trash.svg" />
       </button>
     </div>
   );
