@@ -17,3 +17,7 @@ export const definePoints = (result: string) => {
   if (result === "l") return 0;
   return 1;
 };
+
+export const getPercentage = (value1: number, value2: number) => {
+  return Math.round((value1 / value2) * 100);
+};
