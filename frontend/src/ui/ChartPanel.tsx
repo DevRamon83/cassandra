@@ -41,6 +41,7 @@ export default function ChartPanel({
           firstColor={firstColor}
           secondColor={secondColor}
           centerText={balance!}
+          chartClass="chart__dashboard"
         />
       ) : (
         <PieChart

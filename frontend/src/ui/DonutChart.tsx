@@ -3,6 +3,7 @@ interface Props {
   firstColor: string;
   secondColor: string;
   centerText: string;
+  chartClass: string;
 }
 
 export default function DonutChart({
@@ -10,9 +11,10 @@ export default function DonutChart({
   firstColor,
   secondColor,
   centerText,
+  chartClass,
 }: Props) {
   return (
-    <svg width="120" height="120" viewBox="0 0 32 32">
+    <svg className={chartClass} viewBox="0 0 32 32">
       <circle
         cx="16"
         cy="16"
@@ -25,7 +27,7 @@ export default function DonutChart({
         cx="16"
         cy="16"
         r="13.5"
-        fill="#fff"
+        fill="transparent"
         stroke={secondColor}
         strokeWidth="4.5"
         strokeDasharray={`${(winPercentage / 100) * 84.82} ${84.82 - (winPercentage / 100) * 84.82}`}
@@ -36,7 +38,7 @@ export default function DonutChart({
         y="16"
         textAnchor="middle"
         dominantBaseline="central"
-        fontSize="5"
+        className="chart__text"
       >
         {centerText}
       </text>
