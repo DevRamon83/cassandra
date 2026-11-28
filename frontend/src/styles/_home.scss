@@ -1,0 +1,213 @@
+@use "./layout/breakpoints";
+
+.home__main {
+  position: fixed;
+  top: 10%;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  height: 90%;
+  background-color: ghostwhite;
+  display: grid;
+  grid-template-columns: 30% 40% 30%;
+}
+
+.home__catchPhrase {
+  position: fixed;
+  z-index: 2;
+  top: 0;
+  left: 25%;
+  width: 50%;
+  height: 60px;
+  margin: 0;
+  background-color: black;
+  border-radius: 0 0 15px 15px;
+  color: white;
+  font-weight: bold;
+  text-transform: uppercase;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.home__leftColumn {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: 100%;
+  padding-bottom: 35%;
+  grid-column: 1 / 2;
+}
+
+.home__centerColumn {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  justify-content: space-evenly;
+  grid-column: 2 / 3;
+  align-items: center;
+}
+
+.home__rightColumn {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  grid-column: 3 / 4;
+  align-items: flex-end;
+  padding-bottom: 35%;
+}
+
+@mixin home__card {
+  border: 1px solid black;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  height: fit-content;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.home__centerColumn .home__card {
+  @include home__card;
+  width: 420px;
+}
+
+.home__leftColumn .home__card {
+  @include home__card;
+  width: 300px;
+  border-left: 0;
+  border-radius: 0 15px 15px 0;
+}
+
+.home__rightColumn .home__card {
+  @include home__card;
+  width: 300px;
+  border-right: 0;
+  border-radius: 15px 0 0 15px;
+}
+
+.home__chart {
+  margin-top: 0;
+  width: 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.home__chartTitle {
+  border-bottom: 1px solid black;
+  text-transform: uppercase;
+  line-height: 1.5em;
+}
+
+.home__chartContainer {
+  border-radius: 50%;
+  width: fit-content;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.home__cardImg {
+  border-bottom: 1px solid black;
+}
+
+.home__cardTitle {
+  padding: 10px 0;
+  background-color: #303030;
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  color: white;
+  border-bottom: 1px solid black;
+  text-transform: uppercase;
+}
+
+.home__cardText {
+  padding: 20px 10px;
+  background-color: snow;
+  margin: 0;
+  line-height: 1.5em;
+}
+
+.home__leftColumn .home__cardText {
+  @extend .home__cardText;
+  padding: 20px 10px 20px 20px;
+}
+
+.home__actionsBox {
+  width: 100%;
+  height: 200px;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 25px;
+  margin-bottom: 50px;
+}
+
+.home__standings {
+  background-color: white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 25px;
+  width: fit-content;
+  border: 1px solid black;
+  background-color: white;
+  overflow: hidden;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.home__standings span {
+  padding: 0 30px;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 2em;
+  border-left: 1px solid black;
+}
+
+.home__standings .home__go {
+  background-color: black;
+  height: 80%;
+  padding: 10% 10px;
+}
+
+.home__flag {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+  max-height: none;
+}
+
+.home__callToAction {
+  width: 100%;
+  height: 45px;
+  background-color: lime;
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 25px;
+  text-transform: uppercase;
+  font-weight: bold;
+  border: 1px solid black;
+  border-bottom: 0;
+  font-size: 20px;
+}
+
+.home__go {
+  background-color: white;
+  height: 100%;
+  border-left: 1px solid black;
+}
