@@ -1,5 +1,5 @@
 import type { Rounds, SingleBet, Standings, User } from "../../../shared";
-import type { PredictionDB } from "./interfaces";
+import type { HomeData, PredictionDB } from "./interfaces";
 
 export interface StandardResponse {
   status: number;
@@ -51,4 +51,12 @@ export interface MyBetsResponse {
   errorMessage: string;
   aborted: boolean;
   data: SingleBet[];
+}
+
+export interface HomeDataResponse {
+  status: number;
+  error: boolean;
+  errorMessage: string;
+  aborted: boolean;
+  data: HomeData;
 }
