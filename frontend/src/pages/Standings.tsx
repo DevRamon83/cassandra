@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { getCurrentSeason, leagues } from "../../../shared";
 import League from "../components/League";
 import { classes } from "../constants/classes";
+import { useSearchParams } from "react-router-dom";
 
 const season = getCurrentSeason();
 const LEAGUE_COMPONENTS = {
@@ -15,8 +16,19 @@ const LEAGUE_COMPONENTS = {
 type LeagueKey = keyof typeof LEAGUE_COMPONENTS;
 
 export default function Standings() {
-  const [currentLeague, setCurrentLeague] = useState<LeagueKey>("serieA");
   const { standings } = classes;
+  const [searchParams, setSearchParams] = useSearchParams();
+  const league = searchParams.get("league") as LeagueKey | null;
+  const [currentLeague, setCurrentLeague] = useState<LeagueKey>(
+    league || "serieA",
+  );
+
+  useEffect(() => {
+    if (!league) return;
+
+    setCurrentLeague(league);
+    setSearchParams({}, { replace: true });
+  }, [league, setSearchParams]);
 
   return (
     <>
