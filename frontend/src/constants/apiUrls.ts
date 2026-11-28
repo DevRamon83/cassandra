@@ -13,6 +13,7 @@ export const API_URLS = {
     myBets: "/my_bets",
     predictionsOutcomes: "/outcomes",
     cassandra: "/cassandra_bets",
+    homeData: "/data",
   },
   auth: {
     login: "/login",
