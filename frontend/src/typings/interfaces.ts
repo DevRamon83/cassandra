@@ -84,3 +84,10 @@ export type PredictionsData = {
   homeRatio: Record<string, number>;
   awayRatio: Record<string, number>;
 };
+
+export interface HomeData {
+  bets: number;
+  predictions: number;
+  betsWon: number;
+  predictionsWon: number;
+}
