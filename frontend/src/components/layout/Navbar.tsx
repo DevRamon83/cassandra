@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useLocation } from "react-router-dom";
 import { pages, tags } from "../../constants/pages";
 import AuthBtn from "./AuthBtn";
 import { useContext, useEffect } from "react";
@@ -12,6 +12,7 @@ export type PagesType = Record<string, PagesInterface>;
 export default function Navbar() {
   const pagesConfig = pages as PagesType;
   const { auth, setAuth } = useContext(AuthContext);
+  const { pathname } = useLocation();
 
   const checkHandler = async () => {
     const res = await checkAuth();
@@ -22,6 +23,8 @@ export default function Navbar() {
   useEffect(() => {
     checkHandler();
   }, []);
+
+  if (pathname === "/") return null;
 
   return (
     <nav>
