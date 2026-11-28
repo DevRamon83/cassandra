@@ -10,6 +10,7 @@ import { newBet } from "../controllers/newBet";
 import { myBets } from "../controllers/myBets";
 import { updatePredictions } from "../controllers/updatePredictions";
 import { cassandraBets } from "../controllers/cassandraBets";
+import { homeData } from "../controllers/homeData";
 
 const betsRoute = new Hono();
 
@@ -41,5 +42,6 @@ betsRoute.post("/bankroll", tokensValidator, rotateToken, bankroll);
 betsRoute.post("/new", tokensValidator, rotateToken, betValidator, newBet);
 betsRoute.patch("/my_bets", tokensValidator, rotateToken, myBets);
 betsRoute.get("/cassandra_bets", tokensValidator, rotateToken, cassandraBets);
+betsRoute.get("/data", homeData);
 
 export default betsRoute;
