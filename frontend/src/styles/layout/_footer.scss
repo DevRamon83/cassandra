@@ -9,7 +9,5 @@ footer {
 }
 
 .footer-hide {
-  @include breakpoints.medium {
-    display: none;
-  }
+  display: none;
 }
