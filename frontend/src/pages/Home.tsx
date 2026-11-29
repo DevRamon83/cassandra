@@ -72,7 +72,7 @@ export default function Home() {
 
   const redirect = auth ? "/dashboard" : "/auth";
   const callActionText = auth
-    ? `Hi ${auth.username}`
+    ? `Hi ${auth.username} — Open your dashboard`
     : "Start tracking your bets — it’s free";
 
   const { home } = classes;
@@ -91,11 +91,13 @@ export default function Home() {
 
           <div className={home.centerColumn}>
             <div className={home.card}>
-              <img className={home.cardImg} src="./noise.jpg" />
-              <h4 className={home.cardTitle}>Cut Through the Noise</h4>
+              <img className={home.cardImg} src="./cassandra.jpg" />
+              <h4 className={home.cardTitle}>
+                Cassandra: smart predictions & copy-bet
+              </h4>
               <p className={home.cardText}>
-                Filter out low-value fixtures and focus exclusively on
-                high-probability match predictions.
+                Cut through the noise with our match insights, or replicate our
+                weekly system slip in a single click.
               </p>
             </div>
             <div className={home.actionsBox}>
