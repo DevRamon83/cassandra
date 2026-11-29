@@ -13,7 +13,7 @@ interface Props {
 const secondCard = {
   bets: {
     img: "./stats.jpg",
-    chartTitle: "winning bets",
+    chartTitle: "cassandra's bets",
     title: "Multi-League Statistics",
     text: "Explore trends across the top 5 European football leagues.",
   },
