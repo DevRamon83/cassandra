@@ -4,7 +4,7 @@
   width: 100%;
   display: flex;
   justify-content: space-around;
-  background-color: aliceblue;
+  background-color: white;
   display: grid;
   grid-template-columns: 100%;
   grid-template-rows: auto auto auto;
@@ -16,7 +16,8 @@
     bottom: 0;
     grid-template-columns: 30% 40% 30%;
     grid-template-rows: 100%;
-    background-color: ghostwhite;
+    background: linear-gradient(to top, ghostwhite, white);
+    background-color: unset;
   }
 }
 
@@ -32,7 +33,7 @@
   align-items: center;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
   border-bottom: 1px solid black;
-  background-color: aliceblue;
+  background-color: white;
 
   @include breakpoints.medium {
     position: fixed;
@@ -67,7 +68,6 @@
   padding-top: 0;
   display: flex;
   flex-direction: column;
-  position: relative;
   justify-content: flex-start;
   align-items: center;
   grid-row: 1 / 2;
@@ -76,6 +76,7 @@
     grid-column: 2 / 3;
     padding-top: 15%;
     justify-content: space-evenly;
+    position: relative;
   }
 }
 
@@ -112,9 +113,11 @@
 .home__centerColumn .home__card {
   @include home__card;
   width: 100%;
+  border-bottom: 0;
 
   @include breakpoints.medium {
     width: 420px;
+    border-bottom: 1px solid black;
   }
 }
 
@@ -122,11 +125,12 @@
   @include home__card;
   width: 100%;
   border-left: 0;
+  border-bottom: 0;
 
   @include breakpoints.medium {
     width: 300px;
-    border-left: 0;
     border-radius: 0 15px 15px 0;
+    border-bottom: 1px solid black;
   }
 }
 
@@ -134,11 +138,13 @@
   @include home__card;
   width: 100%;
   border-right: 0;
+  border-bottom: 0;
 
   @include breakpoints.medium {
     width: 300px;
     border-right: 0;
     border-radius: 15px 0 0 15px;
+    border-bottom: 1px solid black;
   }
 }
 
@@ -189,30 +195,41 @@
   color: white;
   border-bottom: 1px solid black;
   text-transform: uppercase;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.35);
 }
 
 .home__cardText {
   padding: 20px 10px 20px 20px;
   margin: 0;
   line-height: 1.5em;
-  background-color: snow;
+  background: linear-gradient(to top, white, transparent);
 }
 
 .home__actionsBox {
-  display: none;
-  height: 0;
-  margin-bottom: 0;
-  gap: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  border-bottom: 1px solid black;
+  padding: 45px 0;
+  background-color: dimgray;
+  background: aliceblue;
+  background: linear-gradient(to top, silver, transparent);
+  box-shadow: 0 8px 10px -6px rgba(0, 0, 0, 0.5);
 
   @include breakpoints.medium {
-    width: 100%;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    flex-direction: row;
+    border-bottom: 0;
     height: 200px;
-    display: flex;
-    justify-content: space-evenly;
-    align-items: center;
-    flex-wrap: wrap;
     gap: 0 25px;
-    margin-bottom: 50px;
+    padding: unset;
+    margin: 0 0 50px 0;
+    box-shadow: unset;
+    background: unset;
   }
 }
 
@@ -256,17 +273,24 @@
   width: 100%;
   height: 45px;
   background-color: lime;
-  position: absolute;
   bottom: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-left: 25px;
+  padding-left: 15px;
   text-transform: uppercase;
   font-weight: bold;
-  border: 1px solid black;
   border-bottom: 0;
-  font-size: 20px;
+  font-size: 1em;
+  position: fixed;
+  border-top: 1px solid black;
+
+  @include breakpoints.medium {
+    position: absolute;
+    font-size: 20px;
+    border: 1px solid black;
+    padding-left: 25px;
+  }
 }
 
 .home__go {
