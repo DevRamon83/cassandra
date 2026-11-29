@@ -2,7 +2,7 @@ import { useLocation } from "react-router-dom";
 
 export default function Footer() {
   const { pathname } = useLocation();
-  if (pathname === "/") return null;
+  const hide = pathname === "/" ? "nav-hide" : "";
 
-  return <footer>footer</footer>;
+  return <footer className={hide}>footer</footer>;
 }

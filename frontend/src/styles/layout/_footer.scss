@@ -1,7 +1,15 @@
+@use "./breakpoints";
+
 footer {
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
   background-color: black;
+}
+
+.footer-hide {
+  @include breakpoints.medium {
+    display: none;
+  }
 }
