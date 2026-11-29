@@ -24,10 +24,10 @@ export default function Navbar() {
     checkHandler();
   }, []);
 
-  if (pathname === "/") return null;
+  const hide = pathname === "/" ? "nav-hide" : "";
 
   return (
-    <nav>
+    <nav className={hide}>
       {tags.map((tag) => {
         const page = pagesConfig[tag];
 
