@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { LeagueProps } from "../../../../shared/index.ts";
 import { classes } from "../../constants/classes.ts";
 import refreshCache from "../../api/handlers/refreshCache.ts";
@@ -21,6 +21,10 @@ export default function RefreshCache({ league, season }: LeagueProps) {
       setResponse("success");
     }
   };
+
+  useEffect(() => {
+    setResponse("refresh");
+  }, [league]);
 
   return (
     <button className={system[response]} onClick={sendData}>
