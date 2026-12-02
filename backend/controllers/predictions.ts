@@ -2,10 +2,10 @@ import type { Context } from "hono";
 import { errors, leagues } from "../../shared/index.ts";
 import { handleErrorResponse } from "../helpers/handleErrorResponse.ts";
 import { getStats } from "../helpers/getStats.ts";
-import { getPredictions } from "../helpers/getPredictions.ts";
 import { predictionQuery } from "../queries/predictionsQuery.ts";
 import { client } from "../db.ts";
 import type { TeamsMap } from "../typings/atomics.ts";
+import { getPredictions } from "../helpers/getPredictions.ts";
 
 export const predictions = async (c: Context) => {
   try {
