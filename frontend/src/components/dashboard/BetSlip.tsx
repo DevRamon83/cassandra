@@ -29,7 +29,7 @@ export default function BetSlip({
   setCopyBet,
 }: Props) {
   const { bets } = classes;
-  const { auth } = useContext(AuthContext);
+  const { auth, setAuth } = useContext(AuthContext);
   const { userBets, setUserBets } = useContext(BetsContext);
 
   const budget = auth?.current_budget ?? 0;
@@ -44,7 +44,6 @@ export default function BetSlip({
 
   const { stake, bonus, error, sendBtn } = states;
   const { setStake, setBonus, setSendBtn } = setters;
-
   const totalOdds = odds.reduce((acc, odd) => acc * odd, 1);
   const potentialWin = totalOdds * Number(stake) + Number(bonus);
 
@@ -63,6 +62,8 @@ export default function BetSlip({
 
     if (userBets) setUserBets(null);
     handlerReset("send", "", true);
+    const budget = auth?.current_budget! - data.stake;
+    setAuth((prev) => ({ ...prev!, current_budget: budget }));
   };
 
   const copyBet = () => {
