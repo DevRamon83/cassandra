@@ -21,3 +21,13 @@ export const definePoints = (result: string) => {
 export const getPercentage = (value1: number, value2: number) => {
   return Math.round((value1 / value2) * 100);
 };
+
+export const getLastTuesday = () => {
+  const now = new Date();
+  const day = now.getDay();
+  const diff = (day + 5) % 7;
+  const lastTuesday = new Date(now);
+  lastTuesday.setDate(now.getDate() - diff);
+  lastTuesday.setHours(0, 0, 0, 0);
+  return lastTuesday.getTime();
+};
