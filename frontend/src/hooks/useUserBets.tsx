@@ -18,13 +18,11 @@ export const useUserBets = (setReady: Dispatch<SetStateAction<string>>) => {
 
     const fetchBets = async () => {
       const res = await allBets(controller.signal);
-
-      if (res.error && !res.aborted) {
-        retry < 3 && setRetry((prev) => prev + 1);
-        return;
-      }
-
       if (res.aborted) return;
+
+      if (res.error && retry < 3) return setRetry((prev) => prev + 1);
+
+      if (res.error) return setReady("error");
 
       setUserBets(res.data);
       setReady("ready");

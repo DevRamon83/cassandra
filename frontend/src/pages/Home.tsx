@@ -6,6 +6,7 @@ import { leagues } from "../../../shared";
 import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context";
 import { classes } from "../constants/classes";
+import { getLastTuesday } from "../helpers/atomics";
 
 export default function Home() {
   const navigate = useNavigate();
@@ -24,25 +25,12 @@ export default function Home() {
   const betsWon = data.betsWon;
   const totalBet = data.bets;
   useEffect(() => {
-    const getLastTuesday = () => {
-      const now = new Date();
-      const day = now.getDay();
-      const diff = (day + 5) % 7;
-      const lastTuesday = new Date(now);
-      lastTuesday.setDate(now.getDate() - diff);
-      lastTuesday.setHours(0, 0, 0, 0);
-      return lastTuesday.getTime();
-    };
-
     const cachedRaw = localStorage.getItem("homeData");
 
     if (cachedRaw) {
       const { data: cachedData, timestamp } = JSON.parse(cachedRaw);
-
-      if (timestamp >= getLastTuesday()) {
-        setData(cachedData);
-        return;
-      }
+      timestamp >= getLastTuesday() && setData(cachedData);
+      return;
     }
 
     const controller = new AbortController();
@@ -51,9 +39,11 @@ export default function Home() {
       const res = await homeData(controller.signal);
       if (res.aborted) return;
 
-      if (res.error) {
-        retry < 3 && setRetry((prev) => prev + 1);
+      if (res.error && retry < 3) {
+        setRetry((prev) => prev + 1);
       }
+
+      if (res.error) return;
 
       setData(res.data);
       localStorage.setItem(
@@ -80,57 +70,55 @@ export default function Home() {
     <>
       <h1 className={home.catchPhrase}>Bet for fun, win for kicks!</h1>
 
-      {data.predictions && (
-        <div className={home.main}>
-          <HomeChartColumn
-            classColumn={home.leftColumn}
-            won={betsWon}
-            total={totalBet}
-            caller="bets"
-          />
+      <div className={home.main}>
+        <HomeChartColumn
+          classColumn={home.leftColumn}
+          won={betsWon}
+          total={totalBet}
+          caller="bets"
+        />
 
-          <div className={home.centerColumn}>
-            <div className={home.card}>
-              <img className={home.cardImg} src="./cassandra.jpg" />
-              <h4 className={home.cardTitle}>
-                Cassandra: smart predictions & copy-bet
-              </h4>
-              <p className={home.cardText}>
-                Cut through the noise with our match insights, or replicate our
-                weekly system slip in a single click.
-              </p>
-            </div>
-            <div className={home.actionsBox}>
-              {leagues.map((league) => (
-                <button
-                  onClick={() => leagueHandler(league)}
-                  key={league}
-                  className={home.standingBtn}
-                >
-                  <img className={home.flag} src={`./${league}.svg`} />
-                  <span>{league}</span>
-                  <img className={home.go} src="./icons/go.svg" />
-                </button>
-              ))}
-
-              <button
-                onClick={() => navigate(redirect)}
-                className={home.callToAction}
-              >
-                {callActionText}
-                <img className={home.go} src="./icons/goBlack.svg" />
-              </button>
-            </div>
+        <div className={home.centerColumn}>
+          <div className={home.card}>
+            <img className={home.cardImg} src="./cassandra.jpg" />
+            <h4 className={home.cardTitle}>
+              Cassandra: smart predictions & copy-bet
+            </h4>
+            <p className={home.cardText}>
+              Cut through the noise with our match insights, or replicate our
+              weekly system slip in a single click.
+            </p>
           </div>
+          <div className={home.actionsBox}>
+            {leagues.map((league) => (
+              <button
+                onClick={() => leagueHandler(league)}
+                key={league}
+                className={home.standingBtn}
+              >
+                <img className={home.flag} src={`./${league}.svg`} />
+                <span>{league}</span>
+                <img className={home.go} src="./icons/go.svg" />
+              </button>
+            ))}
 
-          <HomeChartColumn
-            won={correctPredictions}
-            total={totalPredictions}
-            caller="predictions"
-            classColumn={home.rightColumn}
-          />
+            <button
+              onClick={() => navigate(redirect)}
+              className={home.callToAction}
+            >
+              {callActionText}
+              <img className={home.go} src="./icons/goBlack.svg" />
+            </button>
+          </div>
         </div>
-      )}
+
+        <HomeChartColumn
+          won={correctPredictions}
+          total={totalPredictions}
+          caller="predictions"
+          classColumn={home.rightColumn}
+        />
+      </div>
     </>
   );
 }
