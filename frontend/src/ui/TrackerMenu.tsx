@@ -18,7 +18,7 @@ export default function TrackerMenu({ currentTab, setCurrentTab }: Props) {
           onClick={() => setCurrentTab(tab)}
           key={tab}
         >
-          {tab === "history" ? "Your bets" : "New bet"}
+          {tab === "history" ? "Bet history" : "New bet"}
         </button>
       ))}
     </div>
