@@ -58,7 +58,9 @@ export default function UserDashboard({ username }: { username: string }) {
                 cassandraBets={historyBet}
               />
               <Bankroll bankrollExist={bankrollExist} />
-              {bankrollExist && <BetTracker cassandraBet={currentBet} />}
+              {bankrollExist && (
+                <BetTracker cassandraBet={currentBet} systemBets={historyBet} />
+              )}
             </>
           ) : (
             <div>The new season is coming, see you soon</div>

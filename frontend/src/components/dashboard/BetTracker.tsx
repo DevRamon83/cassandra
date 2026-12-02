@@ -7,18 +7,20 @@ import type { SingleBet } from "../../../../shared";
 
 interface Props {
   cassandraBet: SingleBet[];
+  systemBets: SingleBet[];
 }
 
-export default function BetTracker({ cassandraBet }: Props) {
+export default function BetTracker({ cassandraBet, systemBets }: Props) {
   const [currentTab, setCurrentTab] = useState("new");
   const { tracker } = classes;
+
   return (
     <div className={tracker.main}>
       <TrackerMenu currentTab={currentTab} setCurrentTab={setCurrentTab} />
       {currentTab === "new" ? (
         <NewBet cassandraBet={cassandraBet} />
       ) : (
-        <BetsHistory />
+        <BetsHistory systemBets={systemBets} />
       )}
     </div>
   );
