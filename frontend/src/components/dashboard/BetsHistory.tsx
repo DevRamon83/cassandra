@@ -9,16 +9,23 @@ import BetData from "../../ui/BetData";
 import SelectOnChange from "../../ui/SelectOnChange";
 import { betFilter, type SingleBet } from "../../../../shared";
 
-export default function BetsHistory() {
+interface Props {
+  systemBets: SingleBet[];
+}
+
+export default function BetsHistory({ systemBets }: Props) {
   const [ready, setReady] = useState("wait");
   const [filter, setFilter] = useState("all");
+  const [owner, setOwner] = useState("mySelf");
   useUserBets(setReady);
   const { userBets } = useContext(BetsContext);
 
   const filteredBets = useMemo(() => {
     if (!userBets) return [];
 
-    return userBets.filter((bet: SingleBet) => {
+    const currentBets = owner === "mySelf" ? userBets : systemBets;
+
+    return currentBets.filter((bet: SingleBet) => {
       if (filter === "all") return true;
       if (filter === "pending") return bet.won === null;
       if (filter === "won") return bet.won === true;
@@ -28,12 +35,14 @@ export default function BetsHistory() {
   }, [userBets, filter]);
 
   const { bets } = classes;
+  const ownerFilter = { mySelf: "My bets", cassandra: "Cassandra's bets" };
 
   return (
     <div className={bets.historyContainer}>
-      {ready === "wait" ? (
-        <Spinner />
-      ) : (
+      {ready === "wait" && <Spinner />}
+      {ready === "error" && <div>Temporary connection issue.</div>}
+
+      {ready === "ready" && (
         <>
           {userBets && userBets.length > 0 ? (
             <>
@@ -43,6 +52,11 @@ export default function BetsHistory() {
                   value={filter}
                   setter={setFilter}
                   data={betFilter}
+                />
+                <SelectOnChange
+                  value={owner}
+                  setter={setOwner}
+                  data={ownerFilter}
                 />
               </div>
               <div className={bets.cards}>
