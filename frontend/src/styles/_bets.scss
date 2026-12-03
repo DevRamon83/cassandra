@@ -27,7 +27,7 @@
   display: flex;
   width: 100%;
   justify-content: space-evenly;
-  padding: 15px 0;
+  padding: 19px 0;
 }
 
 .bets__flag {
@@ -125,6 +125,7 @@
   height: 250px;
   overflow: scroll;
   padding-bottom: 35px;
+  position: relative;
 
   @include breakpoints.medium {
     width: 50%;
@@ -414,3 +415,183 @@
     margin-left: 25%;
   }
 }
+
+%bets__info {
+  border-bottom: 1px solid black;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  position: sticky;
+  width: 100%;
+  top: 0;
+  font-weight: bold;
+  text-transform: uppercase;
+  line-height: 3.2em;
+  font-size: 1.2em;
+}
+
+%bets__info span {
+  text-decoration: underline;
+}
+
+.bets__smartBtn {
+  border: 1px solid black;
+  background-color: white;
+  width: fit-content;
+  padding: 5px 10px;
+  border-radius: 5px;
+}
+
+.bets__info-low {
+  @extend %bets__info;
+  background-color: mintcream;
+}
+
+.bets__info-high {
+  @extend %bets__info;
+  background-color: crimson;
+  color: white;
+  line-height: 3.2em;
+  font-size: 1.2em;
+}
+
+.bets__info-medium {
+  @extend %bets__info;
+  background-color: floralwhite;
+}
+
+.bets__info-getATip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: ghostwhite;
+  overflow: scroll;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+}
+
+.bets__hide {
+  display: none;
+}
+
+.bets__pyramidHeader {
+  width: 100%;
+  background-color: white;
+  padding: 5%;
+  border-bottom: 1px solid black;
+  line-height: 1.5em;
+}
+
+.bets__pyramidFooter {
+  @extend .bets__pyramidHeader;
+  border-top: 1px solid black;
+  margin-bottom: 0;
+}
+
+.bets__pyramidHeader > b > u {
+  color: crimson;
+}
+
+.bets__pyramidCard {
+  background-color: white;
+  border: 1px solid black;
+  border-radius: 10px;
+  width: 80%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  padding-bottom: 15px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.bets__pyramidMatchData {
+  width: 100%;
+  background-color: #303030;
+  border-bottom: 1px solid black;
+}
+
+.bets__pyramidMatch {
+  width: 100%;
+  height: 30px;
+  color: white;
+  font-weight: bold;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.bets__matchRecap {
+  width: 100%;
+  height: 40px;
+  background-color: ivory;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-top: 1px solid black;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.bets__pyramidPill {
+  width: fit-content;
+  height: 25px;
+  border: 1px solid black;
+  border-radius: 5px;
+  margin: 20px 10px 10px 10px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  padding-right: 15px;
+  color: crimson;
+  font-size: 0.9em;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.bets__pillLabel {
+  color: white;
+  background-color: dimgray;
+  padding: 0 15px;
+  margin-right: 15px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.bets__smartTipAgree {
+  width: 100%;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  height: 50px;
+  padding-bottom: 30px;
+}
+
+.bets__smartTipAgree button {
+  width: fit-content;
+  padding: 5px 15px;
+  border-radius: 5px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-weight: bold;
+}
+
+.bets__accept {
+  background-color: mintcream;
+  border: 1px solid lime;
+}
+
+.bets__decline {
+  background-color: mistyrose;
+  border: 1px solid crimson;
+}
+
+//437px
