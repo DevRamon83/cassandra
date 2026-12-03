@@ -1,4 +1,10 @@
-import { useContext, type Dispatch, type SetStateAction } from "react";
+import {
+  useContext,
+  useMemo,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
 import { classes } from "../../constants/classes";
 import type { BetSlipPool } from "../../typings/interfaces";
 import Odds from "../../ui/Odds";
@@ -8,6 +14,8 @@ import { AuthContext, BetsContext } from "../../context";
 import BetRecap from "../../ui/BetRecap";
 import { getMyBetData } from "../../helpers/getMyBetData";
 import { useInitializeBetSlips } from "../../hooks/useInitializeBetSlips";
+import SmartTip from "./SmartTip";
+import { defineWinChance } from "../../helpers/betData";
 
 interface Props {
   betSlipPool: BetSlipPool[];
@@ -31,10 +39,13 @@ export default function BetSlip({
   const { bets } = classes;
   const { auth, setAuth } = useContext(AuthContext);
   const { userBets, setUserBets } = useContext(BetsContext);
+  const [tipOpen, setTipOpen] = useState("");
 
   const budget = auth?.current_budget ?? 0;
+  const initialBudget = auth?.initial_budget ?? 0;
   const maxStake = budget ? Math.round(budget / weeks) : 0;
   const odds: number[] = betSlipPool.map((bet) => Number(bet.odds));
+  const isUnderBudget = budget < initialBudget;
 
   const { states, setters, handlerReset } = useInitializeBetSlips(
     setBetSlipPool,
@@ -46,6 +57,10 @@ export default function BetSlip({
   const { setStake, setBonus, setSendBtn } = setters;
   const totalOdds = odds.reduce((acc, odd) => acc * odd, 1);
   const potentialWin = totalOdds * Number(stake) + Number(bonus);
+
+  const winChance = useMemo(() => {
+    return defineWinChance(betSlipPool);
+  }, [betSlipPool]);
 
   const sendHandler = async () => {
     if (sendBtn !== "send" || error) return;
@@ -82,18 +97,50 @@ export default function BetSlip({
       };
       data.push(obj);
     });
+
+    setStake(bet.stake.toString());
+    setBonus(bet.bonus.toString());
     setBetSlipPool(data);
   };
 
+  const getRisk = () => {
+    if (tipOpen === "-open") return "getATip";
+    if (winChance > 35) return "low";
+    if (winChance >= 15) return "medium";
+    return "high";
+  };
+
+  const betSlipExist = betSlipPool.length > 0;
+
   return (
     <div className={bets.betSlip}>
-      {betSlipPool.length === 0 && (
+      {!betSlipExist && (
         <button className={bets.copyBtn} onClick={copyBet}>
           Copy Cassandra's bet
         </button>
       )}
+
+      {error === "" && betSlipExist && (
+        <div className={`${bets.info}-${getRisk()}`}>
+          {tipOpen !== "-open" && <span>Risk of loss: {getRisk()}</span>}
+          {isUnderBudget && stake && winChance < 15 && (
+            <SmartTip
+              betSlip={betSlipPool}
+              isOpen={tipOpen}
+              setIsOpen={setTipOpen}
+              stake={Number(stake)}
+              potentialWin={potentialWin}
+              winChance={winChance}
+            />
+          )}
+        </div>
+      )}
+
       {betSlipPool.map((match) => (
-        <div key={`${match.uuid}`} className={bets.row}>
+        <div
+          key={`${match.uuid}`}
+          className={getRisk() === "getATip" ? bets.hide : bets.row}
+        >
           <div className={bets.rowElement}>
             {match.homeTeam} vs {match.awayTeam}:{" "}
             {match.uuid.replace(`${match.id}-`, "")}
@@ -106,7 +153,8 @@ export default function BetSlip({
           />
         </div>
       ))}
-      {betSlipPool.length > 0 && (
+
+      {betSlipExist && (
         <>
           <BetRecap
             totalOdds={totalOdds}
