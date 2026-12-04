@@ -1,8 +1,9 @@
 import type { Dispatch, SetStateAction } from "react";
 import { classes } from "../constants/classes";
 
-const reliability = ["strength", "▼", "◆", "▲"];
-const convert = ["strength", "low", "medium", "high"];
+// Maps DB signal strength ("low" | "medium" | "high") to UI trend stage icons:
+const reliability = ["trend", "●", "◆", "▲"];
+const convert = ["trend", "low", "medium", "high"];
 interface Props {
   setReliability: Dispatch<SetStateAction<string>>;
 }

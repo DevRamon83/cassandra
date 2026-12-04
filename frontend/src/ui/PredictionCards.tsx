@@ -18,13 +18,13 @@ export default function PredictionCards({
   currentTab,
   setCurrentTab,
 }: Props) {
-  const [reliability, setReliability] = useState("strength");
+  const [reliability, setReliability] = useState("trend");
   const refContainer = useRef<HTMLDivElement>(null);
   const scrollToRight = useHorizontalScroll("left", refContainer);
   const scrollToLeft = useHorizontalScroll("right", refContainer);
 
   const filteredPredictions =
-    reliability === "strength"
+    reliability === "trend"
       ? mapArray
       : mapArray.filter((p) => p.prediction_accuracy === reliability);
 
