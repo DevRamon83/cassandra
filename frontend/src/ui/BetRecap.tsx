@@ -21,6 +21,14 @@ export default function BetRecap({
   error,
 }: Props) {
   const { bets } = classes;
+
+  const handler = (setter: Dispatch<SetStateAction<string>>, value: string) => {
+    const regex = /^[0-9]*[.,]?[0-9]*$/;
+    if (regex.test(value)) {
+      setter(value);
+    }
+  };
+
   return (
     <div className={bets.betRecap}>
       <h4>
@@ -29,20 +37,20 @@ export default function BetRecap({
 
       <div className={bets.inputsContainer}>
         <input
-          type="number"
+          inputMode="decimal"
           step="1"
           min="1"
           placeholder="Stake"
           value={stake}
-          onChange={(e) => setStake(e.target.value)}
+          onChange={(e) => handler(setStake, e.target.value)}
         />
         <input
-          type="number"
+          inputMode="decimal"
           step="1"
           min="1"
           placeholder="Multi Bet Bonus"
           value={bonus}
-          onChange={(e) => setBonus(e.target.value)}
+          onChange={(e) => handler(setBonus, e.target.value)}
         />
       </div>
       {potentialWin > 0 && !error && (
