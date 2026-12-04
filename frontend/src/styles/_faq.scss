@@ -1,0 +1,30 @@
+.faq__categories {
+  width: 100%;
+  height: fit-content;
+  display: flex;
+  justify-content: space-evenly;
+  align-items: center;
+  padding: 20px 10px;
+  background-color: dimgray;
+  border: 1px solid black;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+}
+
+.faq__category {
+  width: fit-content;
+  padding: 5px 15px;
+  background-color: white;
+  text-align: center;
+  border: 1px solid black;
+  border-radius: 5px;
+  text-transform: uppercase;
+  font-weight: bold;
+  color: crimson;
+}
+
+.faq__category-active {
+  @extend .faq__category;
+  background-color: crimson;
+  color: white;
+}

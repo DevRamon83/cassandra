@@ -3,6 +3,7 @@
 @forward "./layout/navbar";
 @forward "./layout/footer";
 @forward "./layout/layout";
+@forward "./layout/fallbacks";
 @forward "./standings";
 @forward "./rounds";
 @forward "./match";
@@ -16,3 +17,4 @@
 @forward "./stats";
 @forward "./charts";
 @forward "./home";
+@forward "./faq";
