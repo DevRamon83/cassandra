@@ -17,15 +17,15 @@ export default function PredictionsChart({
   predictionMarket,
 }: Props) {
   const { stats } = classes;
-
   const predictions = useMemo(() => {
     let length = 0;
     let won = 0;
-
     for (const pick of allPredictions) {
+      const prediction =
+        pick.prediction === "no_goal" ? "nogoal" : pick.prediction;
       if (pick.prediction_result === null || pick.prediction === null) continue;
       if (league !== "all" && pick.league !== league) continue;
-      if (predictionMarket !== "all" && pick.prediction !== predictionMarket)
+      if (predictionMarket !== "all" && prediction !== predictionMarket)
         continue;
 
       length++;
