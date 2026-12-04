@@ -7,11 +7,19 @@
   line-height: 1.5em;
   border-radius: 0 0 10px 10px;
   font-size: 1.2em;
+  overflow: hidden;
 }
 
 .bankroll__initialize ol {
   line-height: 1.8em;
   padding-right: 25px;
+  margin-bottom: 0;
+}
+
+.bankroll__olException {
+  line-height: 1.8em;
+  padding-right: 25px;
+  margin: 0 !important;
 }
 
 .bankroll__initialize h2 {
@@ -19,10 +27,29 @@
   margin: 0;
   padding: 15px 0;
   text-align: center;
+  border-bottom: 1px solid black;
 }
 
 .bankroll__initialize p {
-  padding: 0 25px;
+  padding: 25px;
+  border-bottom: 1px solid black;
+  margin: 0;
+}
+
+.bankroll__exceptionP {
+  border-bottom: 0 !important;
+  padding: 25px;
+  margin: 0;
+}
+
+.bankroll__initializeBtn {
+  width: fit-content;
+  padding: 5px 15px;
+  background-color: skyblue;
+  text-transform: uppercase;
+  font-weight: bold;
+  border-radius: 5px;
+  border: 1px solid black;
 }
 
 .bankroll__account {
@@ -62,4 +89,15 @@
   @include breakpoints.medium {
     border-width: 0 1px;
   }
+}
+
+.bankroll__update {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 20px;
+  background-color: #f3f3ff;
+  font-weight: bold;
+  padding: 25px 0;
 }

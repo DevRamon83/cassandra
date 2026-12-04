@@ -55,6 +55,10 @@ export const classes = {
     initialize: "bankroll__initialize",
     account: "bankroll__account",
     row: "bankroll__row",
+    exception: "bankroll__exceptionP",
+    update: "bankroll__update",
+    olException: "bankroll__olException",
+    sendBtn: "bankroll__initializeBtn",
   },
   tracker: {
     main: "tracker__main",

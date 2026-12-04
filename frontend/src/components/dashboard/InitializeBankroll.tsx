@@ -56,9 +56,11 @@ export default function InitializeBankroll() {
   return (
     <div className={bankroll.initialize}>
       <BankrollText />
-      <form className={classes.match.updateForm} onSubmit={handleSubmit}>
+      <form className={classes.bankroll.update} onSubmit={handleSubmit}>
         <Input type="number" htmlFor="budget" label={label} />
-        <button type="submit">{doubleCheck ? "Confirm" : "Save"}</button>
+        <button className={classes.bankroll.sendBtn} type="submit">
+          {doubleCheck ? "Confirm" : "Save"}
+        </button>
       </form>
       {error && <div>{error}</div>}
     </div>

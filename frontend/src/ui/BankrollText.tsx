@@ -1,3 +1,5 @@
+import { classes } from "../constants/classes";
+
 export default function BankrollText() {
   return (
     <>
@@ -11,11 +13,11 @@ export default function BankrollText() {
         supposed to be just a game.
       </p>
       <h2>So, how do we keep a game from ruining our lives?</h2>
-      <p>
+      <p className={classes.bankroll.exception}>
         It’s easier than you think. Just like in any game, winning takes 3
         things:
       </p>
-      <ol>
+      <ol className={classes.bankroll.olException}>
         <li>
           <b>RULES</b>
         </li>
