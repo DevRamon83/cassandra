@@ -51,7 +51,7 @@ export default function UserDashboard({ username }: { username: string }) {
         <Spinner />
       ) : (
         <>
-          {predictions ? (
+          {predictions && predictions.length !== 0 ? (
             <>
               <PredictionsAndStats
                 predictions={predictions}

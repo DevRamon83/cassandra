@@ -8,15 +8,20 @@ import Predictions from "./admin/Predictions.tsx";
 import { AuthContext, LeaguesContext } from "../context/index.ts";
 import UpdatePredictions from "./admin/UpdatePredictions.tsx";
 import { classes } from "../constants/classes.ts";
+import Spinner from "../ui/Spinner.tsx";
 
 export default function League({ league, season }: LeagueProps) {
   const { cache, setCache } = useContext(LeaguesContext);
   const { auth } = useContext(AuthContext);
+
   useUpdateContext(league, season, cache, setCache);
   const myLeague = cache[league] || null;
 
   const positions = myLeague?.positions || [];
   const isAdmin = auth?.username === "admin";
+  const isReady = Boolean(myLeague);
+  const isPreSeason =
+    isReady && Object.keys(myLeague?.rounds ?? {}).length === 0;
 
   return (
     <>
@@ -28,7 +33,15 @@ export default function League({ league, season }: LeagueProps) {
         </div>
       )}
 
-      {myLeague && positions.length !== 0 && (
+      {!isReady && <Spinner />}
+
+      {isPreSeason && (
+        <div className={classes.newSeason}>
+          <h1>New Season is coming</h1> <img src="/dragon.svg" />
+        </div>
+      )}
+
+      {isReady && !isPreSeason && (
         <>
           <Matches myLeague={myLeague} league={league} />
           <LeagueStandings positions={positions} myLeague={myLeague} />
