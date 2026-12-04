@@ -110,6 +110,13 @@ export const classes = {
     smartTipAgree: "bets__smartTipAgree",
     accept: "bets__accept",
     decline: "bets__decline",
+    betRecorder: "bets__recorderContainer",
+    pyramidHeaderFallback: "bets__headerFallback",
+    noWayBtnContainer: "bets__noWayBtnContainer",
+    quoteCard: "bets__quoteCard",
+    btnsRecord: "bets__btnsRecord",
+    pyramidRecorder: "bets__pyramidRecorder",
+    pyramidBetContainer: "bets__pyramidBetContainer",
   },
   dashboard: {
     greeting: "dashboard__greeting",
@@ -170,4 +177,5 @@ export const classes = {
     chartClass: "chart__home",
   },
   main: "main__content",
+  newSeason: "fallbacks__newSeason",
 };

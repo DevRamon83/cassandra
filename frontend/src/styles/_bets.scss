@@ -122,14 +122,13 @@
   justify-content: flex-start;
   width: 100%;
   flex-direction: column;
-  height: 250px;
+  height: 500px;
   overflow: scroll;
   padding-bottom: 35px;
   position: relative;
 
   @include breakpoints.medium {
     width: 50%;
-    height: 500px;
   }
 }
 
@@ -465,7 +464,7 @@
   top: 0;
   left: 0;
   right: 0;
-  bottom: 0;
+  bottom: 437px;
   background-color: ghostwhite;
   overflow: scroll;
   display: flex;
@@ -473,6 +472,47 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 25px;
+  animation: showTip 0.5s forwards;
+  overflow-anchor: none;
+}
+
+@keyframes showTip {
+  0% {
+    bottom: 437px;
+  }
+  100% {
+    bottom: 0;
+  }
+}
+
+.bets__recorderContainer {
+  position: relative;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 437px;
+  background-color: ghostwhite;
+  overflow: scroll;
+  animation: recorder 0.5s forwards;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+@keyframes recorder {
+  0% {
+    bottom: 437px;
+  }
+  100% {
+    bottom: 0;
+  }
+}
+
+.bets__recorderContainer p {
+  padding: 25px 25px 47px 25px;
+  margin: 0;
+  line-height: 1.6em;
 }
 
 .bets__hide {
@@ -487,10 +527,17 @@
   line-height: 1.5em;
 }
 
+.bets__headerFallback {
+  @extend .bets__pyramidHeader;
+  position: absolute;
+  top: 0;
+}
+
 .bets__pyramidFooter {
   @extend .bets__pyramidHeader;
   border-top: 1px solid black;
-  margin-bottom: 0;
+  border-bottom: 0;
+  margin-bottom: -25px;
 }
 
 .bets__pyramidHeader > b > u {
@@ -567,13 +614,27 @@
   align-items: center;
 }
 
+.bets__pyramidPill input {
+  border: 0;
+  outline: none;
+}
+
 .bets__smartTipAgree {
   width: 100%;
   display: flex;
   justify-content: space-evenly;
   align-items: center;
   height: 50px;
-  padding-bottom: 30px;
+  position: sticky;
+  bottom: 0;
+  background-color: gainsboro;
+  border-top: 1px solid black;
+}
+
+.bets__noWayBtnContainer,
+.bets__btnsRecord {
+  @extend .bets__smartTipAgree;
+  position: sticky;
 }
 
 .bets__smartTipAgree button {
@@ -582,6 +643,7 @@
   border-radius: 5px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   font-weight: bold;
+  text-transform: uppercase;
 }
 
 .bets__accept {
@@ -594,4 +656,49 @@
   border: 1px solid crimson;
 }
 
-//437px
+.bets__quoteCard {
+  background-color: ivory;
+  border-top: 1px solid black;
+  border-bottom: 1px solid black;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  width: 100%;
+  margin: 0;
+  flex-direction: column;
+  padding: 25px;
+
+  @include breakpoints.medium {
+    flex-direction: row;
+  }
+}
+
+.bets__quoteCard p {
+  font-weight: bold;
+  margin: 0;
+  padding: 0;
+}
+
+.bets__pyramidRecorder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.bets__pyramidBetContainer {
+  margin-top: 25px;
+  border: 1px solid black;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: white;
+}
+
+.bets__pyramidRecorder .bets__pyramidCard {
+  @extend .bets__pyramidCard;
+  padding-bottom: 0;
+  border: 0;
+  border-radius: 0;
+  width: 100%;
+}
