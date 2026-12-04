@@ -42,10 +42,8 @@ export default function BetSlip({
   const [tipOpen, setTipOpen] = useState("");
 
   const budget = auth?.current_budget ?? 0;
-  const initialBudget = auth?.initial_budget ?? 0;
   const maxStake = budget ? Math.round(budget / weeks) : 0;
   const odds: number[] = betSlipPool.map((bet) => Number(bet.odds));
-  const isUnderBudget = budget < initialBudget;
 
   const { states, setters, handlerReset } = useInitializeBetSlips(
     setBetSlipPool,
@@ -104,13 +102,15 @@ export default function BetSlip({
   };
 
   const getRisk = () => {
-    if (tipOpen === "-open") return "getATip";
     if (winChance > 35) return "low";
     if (winChance >= 15) return "medium";
     return "high";
   };
 
   const betSlipExist = betSlipPool.length > 0;
+
+  const tipClass =
+    bets.info + `${tipOpen === "-open" ? "-getATip" : `-${getRisk()}`}`;
 
   return (
     <div className={bets.betSlip}>
@@ -121,9 +121,9 @@ export default function BetSlip({
       )}
 
       {error === "" && betSlipExist && (
-        <div className={`${bets.info}-${getRisk()}`}>
+        <div className={tipClass}>
           {tipOpen !== "-open" && <span>Risk of loss: {getRisk()}</span>}
-          {isUnderBudget && stake && winChance < 15 && (
+          {stake && winChance < 15 && (
             <SmartTip
               betSlip={betSlipPool}
               isOpen={tipOpen}
@@ -131,6 +131,7 @@ export default function BetSlip({
               stake={Number(stake)}
               potentialWin={potentialWin}
               winChance={winChance}
+              setBetSlipPool={setBetSlipPool}
             />
           )}
         </div>
@@ -139,7 +140,7 @@ export default function BetSlip({
       {betSlipPool.map((match) => (
         <div
           key={`${match.uuid}`}
-          className={getRisk() === "getATip" ? bets.hide : bets.row}
+          className={tipOpen === "-open" ? bets.hide : bets.row}
         >
           <div className={bets.rowElement}>
             {match.homeTeam} vs {match.awayTeam}:{" "}
@@ -154,7 +155,7 @@ export default function BetSlip({
         </div>
       ))}
 
-      {betSlipExist && (
+      {tipOpen !== "-open" && betSlipExist && (
         <>
           <BetRecap
             totalOdds={totalOdds}
