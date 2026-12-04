@@ -22,13 +22,7 @@ betsRoute.post(
   predictions,
 );
 
-betsRoute.get(
-  "/predictions",
-  tokensValidator,
-  rotateToken,
-  adminOnly,
-  allPredictions,
-);
+betsRoute.get("/predictions", tokensValidator, rotateToken, allPredictions);
 
 betsRoute.post(
   "/outcomes",
