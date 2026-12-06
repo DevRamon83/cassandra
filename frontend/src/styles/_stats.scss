@@ -24,8 +24,13 @@
 
 .stats__filter select {
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
-  width: 80%;
-  margin: -5px 0 0 10px;
+  width: 100%;
+  margin: -5px 0 0 0;
+
+  @include breakpoints.medium {
+    width: 80%;
+    margin: -5px 0 0 10px;
+  }
 }
 
 .stats__filter:nth-of-type(4) {

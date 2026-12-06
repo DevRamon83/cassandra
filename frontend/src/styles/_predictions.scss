@@ -25,7 +25,7 @@
   font-size: 12px;
 }
 
-.prediction__reliability-trend {
+.prediction__reliability-signal {
   @extend %reliability;
   background-color: white;
 }
@@ -109,8 +109,16 @@
 
 %prediction {
   height: 30px;
-  width: 25px;
+  width: 30px;
   border-right: 1px solid black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+%prediction img {
+  margin: 0;
+  border: 0;
 }
 
 .predictions__low {
