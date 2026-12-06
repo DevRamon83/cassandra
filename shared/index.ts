@@ -10,6 +10,7 @@ export { bundesliga } from "./dictionaries/bundesliga.ts";
 export { validateBet } from "./validators/validateBet.ts";
 
 export * from "./constants/atomics.ts";
+export * from "./constants/FAQ.ts";
 export * as errors from "./constants/errors.ts";
 export * as messages from "./constants/messages.ts";
 export * as scopes from "./constants/scopes.ts";
