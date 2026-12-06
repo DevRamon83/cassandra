@@ -9,12 +9,12 @@ export const authSchema = z.object({
     .regex(/^[a-zA-Z0-9_]+$/, { message: "invalidChars" }),
   psw: z
     .string()
-    .min(8, { message: "tooShort" })
+    .min(8, { message: "tooShortPsw" })
     .refine((val) => /[A-Z]/.test(val), {
-      message: "AtLeastLowercase",
+      message: "AtLeastUppercase",
     })
     .refine((val) => /[a-z]/.test(val), {
-      message: "AtLeastUppercase",
+      message: "AtLeastLowercase",
     })
     .refine((val) => /[0-9]/.test(val), {
       message: "AtLeastNum",

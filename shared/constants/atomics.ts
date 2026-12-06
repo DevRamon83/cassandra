@@ -52,7 +52,7 @@ export const columns = [
   "Pts",
 ];
 
-export const endpoints = ["signup", "login"];
+export const endpoints = ["login", "signup"];
 
 export const matchResult = ["w", "d", "l"];
 export const matchPoints = [0, 1, 3];
