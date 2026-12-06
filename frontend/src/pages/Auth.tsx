@@ -1,5 +1,5 @@
 import { useContext, useState, type SubmitEvent } from "react";
-import { authSchema, z } from "../../../shared";
+import { authSchema, z, type AuthInterface } from "../../../shared";
 import authHandler from "../api/handlers/authHandler";
 import { useNavigate } from "react-router-dom";
 import { useAuthErrors } from "../hooks/useAuthErrors";
@@ -7,54 +7,92 @@ import type { AuthError } from "../typings/interfaces";
 import { errorCodes } from "../constants/errorCodes";
 import AuthEndpoint from "../ui/AuthEndpoint";
 import { AuthContext } from "../context";
+import { classes } from "../constants/classes";
 
 export default function Auth() {
   const [type, setType] = useState("login");
-  const [button, setButton] = useState("send");
-  const { errorHandler, errors, errorRes, setErrorRes } = useAuthErrors();
+  const [isLocked, setIsLocked] = useState(false);
+  const { errorHandler, errors, errorRes, setErrorRes, setErrors } =
+    useAuthErrors();
   const { setAuth } = useContext(AuthContext);
   const navigate = useNavigate();
 
-  const handler = async (e: SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (button !== "send") return;
-    setButton("wait");
-    const rawData = Object.fromEntries(new FormData(e.currentTarget));
+  const fetch = async (data: AuthInterface) => {
+    const res = await authHandler(data);
 
+    if (res.error) {
+      setIsLocked(false);
+      setErrorRes(res.errorMessage);
+      return;
+    }
+
+    setIsLocked(false);
+    setAuth(res.data);
+    navigate("/dashboard");
+  };
+
+  const standardAuth = async (e: SubmitEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (isLocked) return;
+    setIsLocked(true);
+    const rawData = Object.fromEntries(new FormData(e.currentTarget));
     const result = authSchema.safeParse(rawData);
 
     if (!result.success) {
-      setButton("send");
+      setIsLocked(false);
       const fieldErrors = z.flattenError(result.error).fieldErrors as AuthError;
       errorHandler(fieldErrors);
       return;
     }
 
-    const res = await authHandler(result.data);
-
-    if (res.error) {
-      setButton("send");
-      setErrorRes(res.errorMessage);
-      return;
-    }
-
-    setButton("success");
-    setAuth(res.data);
-    navigate("/dashboard");
+    fetch(result.data);
   };
+
+  const guestAuth = () => {
+    if (isLocked) return;
+    const data = { endpoint: "login", username: "guest", psw: "Guest123!" };
+    fetch(data);
+  };
+
+  const { auth } = classes;
+
+  const inputClass = (value: keyof AuthError) => {
+    if (!errors || !errors[value]) return auth.input;
+    if (errors[value].length > 0) return auth.error;
+  };
+
+  const errorsReset = () => {
+    setErrors(null);
+    setErrorRes(null);
+  };
+
   return (
     <>
       <AuthEndpoint type={type} setType={setType} />
 
-      <form onSubmit={handler}>
+      <form onClick={errorsReset} className={auth.form} onSubmit={standardAuth}>
         <input name="endpoint" value={type} type="hidden" />
-        <input name="username" type="text" placeholder="username"></input>
-        {errors.username && errorCodes[errors.username[0]]}
-        <input name="psw" type="text" placeholder="password"></input>
-        {errors.psw && errors.psw[0]}
-        <button type="submit">{button}</button>
+
+        <div className={inputClass("username")}>
+          <input name="username" type="text" placeholder="username" />
+        </div>
+        <p>{errors?.username && errorCodes[errors.username[0]]}</p>
+
+        <div className={inputClass("username")}>
+          <input name="psw" type="password" placeholder="password" />
+        </div>
+        <p>{errors?.psw && errorCodes[errors.psw[0]]}</p>
+        <p>{errorRes}</p>
+
+        <button className={auth.sendBtn} type="submit">
+          {type}
+        </button>
+        {type === "login" && (
+          <button className={auth.guest} onClick={guestAuth} type="button">
+            Enter as a guest
+          </button>
+        )}
       </form>
-      {errorRes}
     </>
   );
 }

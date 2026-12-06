@@ -1,4 +1,5 @@
 import { endpoints } from "../../../shared";
+import { classes } from "../constants/classes";
 
 interface AuthEndpointProps {
   type: string;
@@ -6,19 +7,18 @@ interface AuthEndpointProps {
 }
 
 export default function AuthEndpoint({ type, setType }: AuthEndpointProps) {
+  const { auth } = classes;
   return (
-    <>
+    <div className={auth.menu}>
       {endpoints.map((endpoint) => (
         <button
           key={endpoint}
-          className={
-            type === endpoint ? "auth__endpoint-active" : "auth__endpoint"
-          }
+          className={`${auth.endpoint}${type === endpoint ? "-active" : ""}`}
           onClick={() => setType(endpoint)}
         >
           {endpoint}
         </button>
       ))}
-    </>
+    </div>
   );
 }

@@ -8,4 +8,5 @@ export const errorCodes: Record<string, string> = {
   AtLeastNum: "Must include at least one number",
   AtLeastSpecial:
     "Must include at least one special character (e.g., ?, !, $, £)",
+  tooShortPsw: "Must be at least 8 characters long",
 };

@@ -3,6 +3,15 @@ export const classes = {
     logo: "nav__link-logo",
     icon: "nav__link-icon",
   },
+  auth: {
+    menu: "auth__menu",
+    endpoint: "auth__endpoint",
+    form: "auth__form",
+    input: "auth__input",
+    error: "auth__input-error",
+    sendBtn: "auth__sendBtn",
+    guest: "auth__guestBtn",
+  },
   rounds: {
     wrapper: "rounds__wrapper",
     leftScroll: "rounds__scroller-left",

@@ -17,9 +17,9 @@ export interface PagesInterface {
 }
 
 export interface AuthError {
-  username: string[] | undefined;
-  psw: string[] | undefined;
-  endpoint: string[] | undefined;
+  username?: string[];
+  psw?: string[];
+  endpoint?: string[];
 }
 
 export interface PredictionDB extends PredictionData {
