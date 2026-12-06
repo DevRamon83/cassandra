@@ -7,7 +7,8 @@ export const authQuery = (username: string, psw: string) => {
   const sqlQuery = `
 INSERT INTO users (username, psw) 
 VALUES ${placeholders}
-ON CONFLICT (username) DO NOTHING;
+ON CONFLICT (username) DO NOTHING
+RETURNING id;
 `;
 
   return {
