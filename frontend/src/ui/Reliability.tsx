@@ -2,8 +2,8 @@ import type { Dispatch, SetStateAction } from "react";
 import { classes } from "../constants/classes";
 
 // Maps DB signal strength ("low" | "medium" | "high") to UI trend stage icons:
-const reliability = ["trend", "●", "◆", "▲"];
-const convert = ["trend", "low", "medium", "high"];
+// const reliability = ["signal", "●", "◆", "▲"];
+const reliability = ["signal", "low", "medium", "high"];
 interface Props {
   setReliability: Dispatch<SetStateAction<string>>;
 }
@@ -13,11 +13,15 @@ export default function Reliability({ setReliability }: Props) {
     <>
       {reliability.map((value, index) => (
         <button
-          className={`${classes.predictions.reliability}-${convert[index]}`}
+          className={`${classes.predictions.reliability}-${reliability[index]}`}
           key={value}
-          onClick={() => setReliability(convert[index])}
+          onClick={() => setReliability(reliability[index])}
         >
-          {value}
+          {reliability[index] === "signal" ? (
+            "signal"
+          ) : (
+            <img src={`/icons/${reliability[index]}.svg`} />
+          )}
         </button>
       ))}
     </>
