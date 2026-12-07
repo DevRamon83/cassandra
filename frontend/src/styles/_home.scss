@@ -298,3 +298,12 @@
   height: 100%;
   border-left: 1px solid black;
 }
+
+.home__pseudoChart {
+  border: 2px solid red;
+  background-color: white;
+  width: fit-content;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 0 15px;
+}

@@ -11,6 +11,7 @@ export const classes = {
     error: "auth__input-error",
     sendBtn: "auth__sendBtn",
     guest: "auth__guestBtn",
+    pseudoAuth: "auth__pseudoAuth",
   },
   rounds: {
     wrapper: "rounds__wrapper",
@@ -184,6 +185,7 @@ export const classes = {
     chartTitle: "home__chartTitle",
     chartContainer: "home__chartContainer",
     chartClass: "chart__home",
+    pseudoChart: "home__pseudoChart",
   },
   main: "main__content",
   newSeason: "fallbacks__newSeason",
