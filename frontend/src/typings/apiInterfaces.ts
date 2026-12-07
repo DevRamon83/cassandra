@@ -5,6 +5,7 @@ export interface StandardResponse {
   status: number;
   error: boolean;
   errorMessage?: string;
+  aborted: boolean;
 }
 
 export interface LeagueResponse {
@@ -59,4 +60,10 @@ export interface HomeDataResponse {
   errorMessage: string;
   aborted: boolean;
   data: HomeData;
+}
+
+export interface PingResponse {
+  status: number;
+  error: boolean;
+  aborted: boolean;
 }
