@@ -7,11 +7,13 @@ import { useNavigate } from "react-router-dom";
 import { AuthContext } from "../context";
 import { classes } from "../constants/classes";
 import { getLastTuesday } from "../helpers/atomics";
+import { usePing } from "../hooks/UsePing";
 
 export default function Home() {
   const navigate = useNavigate();
   const { auth } = useContext(AuthContext);
   const [retry, setRetry] = useState(0);
+  const isServerAwake = usePing();
 
   const [data, setData] = useState<HomeData>({
     bets: 0,
@@ -26,12 +28,16 @@ export default function Home() {
   const totalBet = data.bets;
   useEffect(() => {
     const cachedRaw = localStorage.getItem("homeData");
+    let isDataFresh = false;
 
     if (cachedRaw) {
       const { data: cachedData, timestamp } = JSON.parse(cachedRaw);
-      timestamp >= getLastTuesday() && setData(cachedData);
-      return;
+      isDataFresh = timestamp >= getLastTuesday();
+      isDataFresh && setData(cachedData);
     }
+
+    if (isDataFresh) return;
+    if (!isServerAwake) return;
 
     const controller = new AbortController();
 
@@ -54,7 +60,7 @@ export default function Home() {
 
     getData();
     return () => controller.abort();
-  }, [retry]);
+  }, [retry, isServerAwake]);
 
   const leagueHandler = (league: string) => {
     navigate(`standings/?league=${league}`);
@@ -76,6 +82,7 @@ export default function Home() {
           won={betsWon}
           total={totalBet}
           caller="bets"
+          isServerAwake={isServerAwake}
         />
 
         <div className={home.centerColumn}>
@@ -117,6 +124,7 @@ export default function Home() {
           total={totalPredictions}
           caller="predictions"
           classColumn={home.rightColumn}
+          isServerAwake={isServerAwake}
         />
       </div>
     </>

@@ -9,12 +9,15 @@ import { AuthContext, LeaguesContext } from "../context/index.ts";
 import UpdatePredictions from "./admin/UpdatePredictions.tsx";
 import { classes } from "../constants/classes.ts";
 import Spinner from "../ui/Spinner.tsx";
+import { usePing } from "../hooks/UsePing.tsx";
+import RenderFallback from "../ui/RenderFallback.tsx";
 
 export default function League({ league, season }: LeagueProps) {
   const { cache, setCache } = useContext(LeaguesContext);
   const { auth } = useContext(AuthContext);
+  const isServerAwake = usePing();
 
-  useUpdateContext(league, season, cache, setCache);
+  useUpdateContext(league, season, cache, setCache, isServerAwake);
   const myLeague = cache[league] || null;
 
   const positions = myLeague?.positions || [];
@@ -33,7 +36,10 @@ export default function League({ league, season }: LeagueProps) {
         </div>
       )}
 
-      {!isReady && <Spinner />}
+      {!isReady && isServerAwake && <Spinner />}
+      {!isServerAwake && (
+        <RenderFallback fallbackClass={classes.auth.pseudoAuth} />
+      )}
 
       {isPreSeason && (
         <div className={classes.newSeason}>

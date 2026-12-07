@@ -8,6 +8,8 @@ import { errorCodes } from "../constants/errorCodes";
 import AuthEndpoint from "../ui/AuthEndpoint";
 import { AuthContext } from "../context";
 import { classes } from "../constants/classes";
+import { usePing } from "../hooks/UsePing";
+import RenderFallback from "../ui/RenderFallback";
 
 export default function Auth() {
   const [type, setType] = useState("login");
@@ -16,6 +18,7 @@ export default function Auth() {
     useAuthErrors();
   const { setAuth } = useContext(AuthContext);
   const navigate = useNavigate();
+  const isServerAwake = usePing();
 
   const fetch = async (data: AuthInterface) => {
     const res = await authHandler(data);
@@ -70,29 +73,37 @@ export default function Auth() {
     <>
       <AuthEndpoint type={type} setType={setType} />
 
-      <form onClick={errorsReset} className={auth.form} onSubmit={standardAuth}>
-        <input name="endpoint" value={type} type="hidden" />
+      {!isServerAwake ? (
+        <RenderFallback fallbackClass={auth.pseudoAuth} />
+      ) : (
+        <form
+          onClick={errorsReset}
+          className={auth.form}
+          onSubmit={standardAuth}
+        >
+          <input name="endpoint" value={type} type="hidden" />
 
-        <div className={inputClass("username")}>
-          <input name="username" type="text" placeholder="username" />
-        </div>
-        <p>{errors?.username && errorCodes[errors.username[0]]}</p>
+          <div className={inputClass("username")}>
+            <input name="username" type="text" placeholder="username" />
+          </div>
+          <p>{errors?.username && errorCodes[errors.username[0]]}</p>
 
-        <div className={inputClass("username")}>
-          <input name="psw" type="password" placeholder="password" />
-        </div>
-        <p>{errors?.psw && errorCodes[errors.psw[0]]}</p>
-        <p>{errorRes}</p>
+          <div className={inputClass("username")}>
+            <input name="psw" type="password" placeholder="password" />
+          </div>
+          <p>{errors?.psw && errorCodes[errors.psw[0]]}</p>
+          <p>{errorRes}</p>
 
-        <button className={auth.sendBtn} type="submit">
-          {type}
-        </button>
-        {type === "login" && (
-          <button className={auth.guest} onClick={guestAuth} type="button">
-            Enter as a guest
+          <button className={auth.sendBtn} type="submit">
+            {type}
           </button>
-        )}
-      </form>
+          {type === "login" && (
+            <button className={auth.guest} onClick={guestAuth} type="button">
+              Enter as a guest
+            </button>
+          )}
+        </form>
+      )}
     </>
   );
 }

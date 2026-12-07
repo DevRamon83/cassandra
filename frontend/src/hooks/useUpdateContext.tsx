@@ -9,8 +9,10 @@ const useUpdateContext = (
   season: string,
   cache: Record<string, any>,
   setCache: Dispatch<SetStateAction<Record<string, any>>>,
+  isServerAwake: boolean,
 ) => {
   useEffect(() => {
+    if (!isServerAwake) return;
     const getData = async (signal: AbortSignal) => {
       const res = await read({ league, season }, signal);
 
@@ -40,7 +42,7 @@ const useUpdateContext = (
     }
 
     return () => controller.abort();
-  }, [league]);
+  }, [league, isServerAwake]);
 };
 
 export default useUpdateContext;
