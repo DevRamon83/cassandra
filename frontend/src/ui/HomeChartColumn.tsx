@@ -2,12 +2,14 @@ import { OUTCOME_COLORS } from "../../../shared";
 import { classes } from "../constants/classes";
 import { getPercentage } from "../helpers/atomics";
 import DonutChart from "./DonutChart";
+import RenderFallback from "./RenderFallback";
 
 interface Props {
   won: number;
   total: number;
   caller: string;
   classColumn: string;
+  isServerAwake: boolean;
 }
 
 const secondCard = {
@@ -30,6 +32,7 @@ export default function HomeChartColumn({
   total,
   caller,
   classColumn,
+  isServerAwake,
 }: Props) {
   const card = caller === "bets" ? secondCard.bets : secondCard.predictions;
   const { home } = classes;
@@ -37,7 +40,7 @@ export default function HomeChartColumn({
     <div className={classColumn}>
       <div className={home.chart}>
         <h4 className={home.chartTitle}>{card.chartTitle}</h4>
-        {total && (
+        {total > 0 && (
           <div className={home.chartContainer}>
             <DonutChart
               winPercentage={getPercentage(won, total)}
@@ -48,6 +51,7 @@ export default function HomeChartColumn({
             />
           </div>
         )}
+        {!isServerAwake && <RenderFallback fallbackClass={home.pseudoChart} />}
       </div>
 
       <div className={home.card}>
