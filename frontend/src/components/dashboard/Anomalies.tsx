@@ -23,15 +23,17 @@ export default function Anomalies({ league, data, tolerance }: Props) {
   const getAllAnomalies = () => {
     let anomalies = 0;
     leagues.forEach((league) => {
-      const anomaliesLength = data[league].allSame.outcomes.length;
-      anomalies += anomaliesLength;
+      const anomaliesLength = data[league].allSame?.outcomes.length;
+      anomalies += anomaliesLength ?? 0;
     });
 
     return anomalies;
   };
 
   const anomalies =
-    league === "all" ? getAllAnomalies() : data[league].allSame.outcomes.length;
+    league === "all"
+      ? getAllAnomalies()
+      : (data[league].allSame?.outcomes.length ?? 0);
 
   const someAnomalies = league === "all" && anomalies > 0;
   const anomaliesInLeague = league !== "all" && anomalies > 0;
@@ -49,14 +51,14 @@ export default function Anomalies({ league, data, tolerance }: Props) {
         <>
           <h4>{detailsHeader(anomalies, league)}</h4>
 
-          {data[league].allSame.gameWeeks.map((gameWeek, index) => (
+          {data[league].allSame?.gameWeeks.map((gameWeek, index) => (
             <div
               className={stats.anomalyCard}
-              key={`${gameWeek}_${data[league].allSame.outcomes[index]}`}
+              key={`${gameWeek}_${data[league].allSame?.outcomes[index]}`}
             >
               <div className={stats.round}>ROUND {gameWeek}</div>
               <div className={stats.outcome}>
-                {data[league].allSame.outcomes[index]}
+                {data[league].allSame?.outcomes[index]}
               </div>
               <div className={stats.frequency}>
                 {matchesForRound - tolerance}/{matchesForRound}
