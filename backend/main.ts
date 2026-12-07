@@ -20,6 +20,7 @@ app.use(
   }),
 );
 
+app.get("/api/ping", (c) => c.json({ status: 200, message: "success" }));
 app.route("/api", matchRouter);
 app.route("/api", authRouter);
 app.route("/api", betsRoute);
