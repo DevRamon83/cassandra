@@ -1,5 +1,8 @@
+const API_BASE = import.meta.env.PROD ? "/api" : "http://localhost:3000/api";
+
 export const API_URLS = {
-  base: "http://localhost:3000/api",
+  base: API_BASE,
+  ping: `${API_BASE}/ping`,
   apiFootball: {
     leagueData: "/league_data",
     refresh: "/refresh_cache",
