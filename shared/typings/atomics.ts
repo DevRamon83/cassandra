@@ -60,3 +60,8 @@ export interface SingleBet {
   won: boolean | null;
   items: SavedBetItem[];
 }
+
+export interface TeamDetailsInterface {
+  cleanName: string;
+  city: string;
+}
