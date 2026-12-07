@@ -5,7 +5,7 @@ import { setCookie } from "hono/cookie";
 export const cookieSettings = {
   httpOnly: true,
   secure: Bun.env.NODE_ENV === "PROD",
-  sameSite: "strict" as const,
+  sameSite: "lax" as const,
   path: "/",
   maxAge: 3600,
 };
@@ -21,14 +21,13 @@ interface Config {
 const setTokenAndCookie = async (c: Context, dataConfig: Config) => {
   const { username, id, expiresIn, tokenName } = dataConfig;
 
-  if (dataConfig.maxAge !== null) {
-    cookieSettings.maxAge = dataConfig.maxAge;
-  }
-
   const token = await createToken(username, id, expiresIn);
 
   if (!token) return false;
-  setCookie(c, tokenName, token, cookieSettings);
+  setCookie(c, tokenName, token, {
+    ...cookieSettings,
+    maxAge: dataConfig.maxAge ?? 3600,
+  });
   return true;
 };
 
