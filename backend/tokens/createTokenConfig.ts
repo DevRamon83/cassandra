@@ -8,7 +8,7 @@ const createTokenConfigs = (username: string, id: string) => {
     username,
     id,
     expiresIn: "5m",
-    maxAge: null,
+    maxAge: 5 * 60,
     tokenName: access,
   };
 
@@ -16,7 +16,7 @@ const createTokenConfigs = (username: string, id: string) => {
     username,
     id,
     expiresIn: "255m",
-    maxAge: null,
+    maxAge: 255 * 60,
     tokenName: refresh,
   };
 
