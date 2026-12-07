@@ -72,7 +72,7 @@ export default function BetsHistory({ systemBets }: Props) {
               </div>
             </>
           ) : (
-            <div>Do your first bet</div>
+            <div>Track your first bet</div>
           )}
         </>
       )}
