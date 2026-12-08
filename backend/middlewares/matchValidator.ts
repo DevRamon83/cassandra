@@ -7,10 +7,12 @@ import {
   validResult,
   validScores,
 } from "../helpers/matchValidators.ts";
-import { scopes } from "../../shared/index.ts";
+import { errors, scopes } from "../../shared/index.ts";
 
 export const matchValidator = async (c: Context, next: Next) => {
   const body = await getBody(c);
+
+  if (!body) return handleErrorResponse(c, errors.invalidStandard, 400, true);
 
   const scope = scopes.backend.matchValidator;
 

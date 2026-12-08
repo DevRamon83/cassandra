@@ -10,6 +10,8 @@ import { handleErrorResponse } from "../helpers/handleErrorResponse.ts";
 export const updateDate = async (c: Context) => {
   try {
     const body = await getBody(c);
+    if (!body) return handleErrorResponse(c, errors.invalidStandard, 400, true);
+
     const status = { success: true, error: "" };
 
     const scope = scopes.backend.updateDate;

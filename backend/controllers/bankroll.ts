@@ -10,7 +10,11 @@ export const bankroll = async (c: Context) => {
     const auth = c.get("tokensData");
     const { id: authID, username } = auth;
 
-    const { id, budget } = await getBody(c);
+    const body = await getBody(c);
+
+    if (!body) return handleErrorResponse(c, errors.invalidStandard, 400, true);
+
+    const { id, budget } = body;
     if (id !== authID) {
       const errorMsg = scopes.backend.bankroll + errors.authAttack;
       return handleErrorResponse(c, errorMsg, 404, true);
