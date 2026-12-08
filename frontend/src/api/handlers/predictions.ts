@@ -2,7 +2,12 @@ import { API_URLS } from "../../constants/apiUrls.ts";
 import { fetchData } from "../fetchData.ts";
 import type { StandardResponse } from "../../typings/apiInterfaces.ts";
 
-const predictions = async () => {
+interface Data {
+  leagues: string[];
+  matches: string[];
+}
+
+const predictions = async (data: Data) => {
   const { base, bet } = API_URLS;
   const apiUrl = base + bet.predictions;
 
@@ -12,7 +17,7 @@ const predictions = async () => {
     apiUrl,
     method,
     credentials,
-    null,
+    data,
   );
 
   return response;
