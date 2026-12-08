@@ -17,7 +17,7 @@ export default function CassandraChart({ cassandraBets }: Props) {
         Cassandra bet {total} {total === 1 ? "time" : "times"}
       </h4>
       <ChartPanel
-        percentage={cassandraWinnings}
+        percentage={Math.round(cassandraWinnings)}
         caller="cassandra"
         balance={balance}
       />
