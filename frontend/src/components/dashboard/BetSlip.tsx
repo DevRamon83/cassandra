@@ -40,6 +40,7 @@ export default function BetSlip({
   const { auth, setAuth } = useContext(AuthContext);
   const { userBets, setUserBets } = useContext(BetsContext);
   const [tipOpen, setTipOpen] = useState("");
+  const [copyBtn, setCopyBtn] = useState("Copy Cassandra's bet");
 
   const budget = auth?.current_budget ?? 0;
   const maxStake = budget ? Math.round(budget / weeks) : 0;
@@ -83,6 +84,7 @@ export default function BetSlip({
     setCopyBet(true);
     const data: BetSlipPool[] = [];
     const bet = cassandraBet[0];
+    if (!bet) return setCopyBtn("No bets from Cassandra yet");
 
     bet.items.forEach((item) => {
       const [homeTeam, awayTeam] = item.match.split(" vs ");
@@ -116,7 +118,7 @@ export default function BetSlip({
     <div className={bets.betSlip}>
       {!betSlipExist && (
         <button className={bets.copyBtn} onClick={copyBet}>
-          Copy Cassandra's bet
+          {copyBtn}
         </button>
       )}
 
