@@ -37,3 +37,33 @@ export const getPredictionsData = (
   }
   return predictionContext;
 };
+
+export const getAvailableToExclude = (cache: Record<string, any>) => {
+  let error;
+  let availableToExclude: Record<string, Match[]> = {};
+  const dates: Record<string, string> = {};
+
+  for (const league of leagues) {
+    if (!cache[league]) {
+      availableToExclude = {};
+      error = `${league} is missing in cache`;
+      break;
+    }
+    const nextRound = cache[league].nextRound;
+    const matches = cache[league].rounds[nextRound];
+    const matchesData: Match[] = Object.values(matches);
+    const days = [
+      ...new Set(matchesData.map((m) => new Date(m.match_date).getDate())),
+    ].sort((a, b) => a - b);
+
+    const formattedDays = days.join("-");
+    dates[league] = formattedDays;
+    const array: Match[] = [];
+    matchesData.forEach((match) => {
+      array.push(match);
+    });
+    availableToExclude[league] = array;
+  }
+
+  return { availableToExclude, error, dates };
+};
