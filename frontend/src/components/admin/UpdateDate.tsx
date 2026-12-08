@@ -33,22 +33,20 @@ export default function UpdateDate({ match, closeHandler }: Props) {
 
   return (
     <>
-      <div>
-        <h3>
-          {match.home_team_name} vs {match.away_team_name}
-        </h3>
-        <form className={classes.match.updateForm} onSubmit={handleSubmit}>
-          <Input
-            type="datetime-local"
-            label="Choose a date"
-            htmlFor="dateOfMatch"
-          />
+      <h3>
+        {match.home_team_name} vs {match.away_team_name}
+      </h3>
+      <form className={classes.match.updateForm} onSubmit={handleSubmit}>
+        <Input
+          type="datetime-local"
+          label="Choose a date"
+          htmlFor="dateOfMatch"
+        />
 
-          <button type="submit">Save</button>
-        </form>
-        <button onClick={closeHandler}>close</button>
-        {notify && <div>{notify}</div>}
-      </div>
+        <button type="submit">Save</button>
+      </form>
+      <button onClick={closeHandler}>close</button>
+      {notify && <div>{notify}</div>}
     </>
   );
 }
