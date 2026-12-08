@@ -2,7 +2,7 @@ import { definePrediction } from "match-oracle-core";
 import type { PredictionData } from "../../shared";
 import type { TeamsMap } from "../typings/atomics";
 
-export const getPredictions = (map: TeamsMap) => {
+export const getPredictions = (map: TeamsMap, matches: string[]) => {
   const keys = [...map.keys()];
   const ids = new Set();
 
@@ -16,6 +16,7 @@ export const getPredictions = (map: TeamsMap) => {
     );
 
     if (!match) return null;
+    if (matches.includes(match.id)) continue;
     if (ids.has(match.id)) continue;
     ids.add(match.id);
 

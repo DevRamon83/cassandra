@@ -1,22 +1,27 @@
 import type { Context } from "hono";
-import { errors, leagues } from "../../shared/index.ts";
+import { errors } from "../../shared/index.ts";
 import { handleErrorResponse } from "../helpers/handleErrorResponse.ts";
 import { getStats } from "../helpers/getStats.ts";
 import { predictionQuery } from "../queries/predictionsQuery.ts";
 import { client } from "../db.ts";
 import type { TeamsMap } from "../typings/atomics.ts";
 import { getPredictions } from "../helpers/getPredictions.ts";
+import { getBody } from "../helpers/getBody.ts";
 
 export const predictions = async (c: Context) => {
   try {
+    const body = await getBody(c);
+
+    if (!body) return handleErrorResponse(c, errors.invalidStandard, 400, true);
+
+    const { leagues, matches } = body;
     const teamsMap: TeamsMap = new Map();
 
     const stats = await getStats(teamsMap, leagues);
 
     if (!stats || stats.error || !stats.map)
       return handleErrorResponse(c, errors.invalidStandard, 400, true);
-
-    const predictions = getPredictions(stats.map);
+    const predictions = getPredictions(stats.map, matches);
 
     if (!predictions)
       return handleErrorResponse(c, errors.invalidStandard, 400, true);
