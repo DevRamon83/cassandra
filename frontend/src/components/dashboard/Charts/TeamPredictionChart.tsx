@@ -14,7 +14,8 @@ export default function TeamPredictionChart({
 }: Props) {
   const { stats } = classes;
   const zeroPredictions = "No prediction history";
-  const label = `${teamName.substring(0, 13)} ${winRate}%`;
+  const labelWinRate = total > 0 && `${winRate.toFixed()}%`;
+  const label = `${teamName.substring(0, 13)} ${labelWinRate}`;
 
   return (
     <div className={stats.teamRow}>
