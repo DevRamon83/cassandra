@@ -13,3 +13,10 @@ export const getMyBetData = (betSlipPool: BetSlipPool[]) => {
 
   return yourBet;
 };
+
+export const getRisk = (winChance: number) => {
+  if (!winChance) return "";
+  if (winChance > 35) return "low";
+  if (winChance >= 15) return "medium";
+  return "high";
+};

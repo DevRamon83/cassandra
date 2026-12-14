@@ -12,7 +12,7 @@ import newBet from "../../api/handlers/newBet";
 import { errors, validateBet, type SingleBet } from "../../../../shared";
 import { AuthContext, BetsContext } from "../../context";
 import BetRecap from "../../ui/BetRecap";
-import { getMyBetData } from "../../helpers/getMyBetData";
+import { getMyBetData, getRisk } from "../../helpers/getMyBetData";
 import { useInitializeBetSlips } from "../../hooks/useInitializeBetSlips";
 import SmartTip from "./SmartTip";
 import { defineWinChance } from "../../helpers/betData";
@@ -103,16 +103,11 @@ export default function BetSlip({
     setBetSlipPool(data);
   };
 
-  const getRisk = () => {
-    if (winChance > 35) return "low";
-    if (winChance >= 15) return "medium";
-    return "high";
-  };
-
   const betSlipExist = betSlipPool.length > 0;
 
   const tipClass =
-    bets.info + `${tipOpen === "-open" ? "-getATip" : `-${getRisk()}`}`;
+    bets.info +
+    `${tipOpen === "-open" ? "-getATip" : `-${getRisk(winChance)}`}`;
 
   return (
     <div className={bets.betSlip}>
@@ -124,7 +119,9 @@ export default function BetSlip({
 
       {error === "" && betSlipExist && (
         <div className={tipClass}>
-          {tipOpen !== "-open" && <span>Risk of loss: {getRisk()}</span>}
+          {tipOpen !== "-open" && (
+            <span>Risk of loss: {getRisk(winChance)}</span>
+          )}
           {stake && winChance < 15 && (
             <SmartTip
               betSlip={betSlipPool}
@@ -167,6 +164,7 @@ export default function BetSlip({
             setBonus={setBonus}
             potentialWin={potentialWin}
             error={error}
+            betSlipPool={betSlipPool}
           />
 
           <button className={bets.sendBtn} onClick={sendHandler}>
