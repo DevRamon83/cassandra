@@ -1,5 +1,8 @@
 import type { Dispatch, SetStateAction } from "react";
 import { classes } from "../constants/classes";
+import { defineWinChance } from "../helpers/betData";
+import type { BetSlipPool } from "../typings/interfaces";
+import { getRisk } from "../helpers/getMyBetData";
 
 interface Props {
   totalOdds: number;
@@ -9,6 +12,7 @@ interface Props {
   setBonus: Dispatch<SetStateAction<string>>;
   potentialWin: number;
   error: string;
+  betSlipPool: BetSlipPool[];
 }
 
 export default function BetRecap({
@@ -19,6 +23,7 @@ export default function BetRecap({
   setBonus,
   potentialWin,
   error,
+  betSlipPool,
 }: Props) {
   const { bets } = classes;
 
@@ -29,9 +34,13 @@ export default function BetRecap({
     }
   };
 
+  const winChance = defineWinChance(betSlipPool);
+  const risk = getRisk(winChance);
+  const riskClass = risk === "" ? risk : `-${risk}`;
+
   return (
     <div className={bets.betRecap}>
-      <h4>
+      <h4 className={`${bets.risk}${riskClass}`}>
         Odds <span>{totalOdds.toFixed(2)}</span>
       </h4>
 
@@ -54,9 +63,14 @@ export default function BetRecap({
         />
       </div>
       {potentialWin > 0 && !error && (
-        <h4>
-          Payout <span>{potentialWin.toFixed(2)}€</span>
-        </h4>
+        <div className={bets.recapContainer}>
+          <h4 className={bets.payoutRecap}>
+            Payout <span>{potentialWin.toFixed(2)}€</span>
+          </h4>
+          <h4 className={`${bets.risk}${riskClass}`}>
+            Win chance <span>{winChance.toFixed()}%</span>
+          </h4>
+        </div>
       )}
     </div>
   );
