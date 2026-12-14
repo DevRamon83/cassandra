@@ -135,6 +135,9 @@ export const classes = {
     btnsRecord: "bets__btnsRecord",
     pyramidRecorder: "bets__pyramidRecorder",
     pyramidBetContainer: "bets__pyramidBetContainer",
+    recapContainer: "bets__recapContainer",
+    payoutRecap: "bets__payoutRecap",
+    risk: "bets__risk",
   },
   dashboard: {
     greeting: "dashboard__greeting",
@@ -194,6 +197,12 @@ export const classes = {
     chartContainer: "home__chartContainer",
     chartClass: "chart__home",
     pseudoChart: "home__pseudoChart",
+  },
+  faq: {
+    categories: "faq__categories",
+    category: "faq__category",
+    container: "faq__container",
+    answer: "faq__answer",
   },
   main: "main__content",
   newSeason: "fallbacks__newSeason",

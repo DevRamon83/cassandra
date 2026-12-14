@@ -8,6 +8,7 @@ import {
   addiction,
   legal,
 } from "../../../shared";
+import { classes } from "../constants/classes";
 
 interface Faq {
   questions: string[];
@@ -48,14 +49,16 @@ export default function Faq() {
     setAnswer(null);
   };
 
+  const { faq } = classes;
+
   return (
     <>
-      <div className="faq__categories">
+      <div className={faq.categories}>
         {categories.map((tag) => (
           <button
             key={tag}
             onClick={() => categoryHandler(tag)}
-            className={`faq__category${category === tag ? "-active" : ""}`}
+            className={`${faq.category}${category === tag ? "-active" : ""}`}
           >
             {tag}
           </button>
@@ -63,7 +66,7 @@ export default function Faq() {
       </div>
 
       {category && (
-        <div className="faq__container">
+        <div className={faq.container}>
           {FAQ[category].questions.map((question, index) => (
             <button
               className={`${questionClass(index)}${index === answer ? "Active" : ""}`}
@@ -77,7 +80,7 @@ export default function Faq() {
       )}
 
       {answer !== null && (
-        <h3 className="faq__answer">{FAQ[category].answers[answer]}</h3>
+        <h3 className={faq.answer}>{FAQ[category].answers[answer]}</h3>
       )}
     </>
   );
