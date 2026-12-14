@@ -3,6 +3,9 @@ import { classes } from "../constants/classes";
 import { getMatchDate } from "../helpers/getLeagueData";
 import type { PredictionUI } from "../typings/interfaces";
 import PredictionRow from "./PredictionRow";
+import DonutChart from "./DonutChart";
+import { getPercentage } from "../helpers/atomics";
+import { OUTCOME_COLORS as colors } from "../../../shared";
 
 interface Props {
   predictions: PredictionUI[];
@@ -22,8 +25,28 @@ export default function PredictionCardsContainer({
       : `${classes.predictions.card} ${classes.predictions.card}-${outcome}`;
   };
 
+  const closed = predictions.filter(
+    (array) => array.prediction_result !== null,
+  );
+  const show = closed.length !== 0;
+  const won = closed.filter((array) => array.prediction_result);
+  const winRate = getPercentage(won.length, closed.length);
+  const centerText = `${won.length}/${closed.length}`;
+
+  const firstColor: string = colors.lost;
+  const secondColor: string = colors.won;
+
   return (
     <div ref={refContainer} className={rounds.predictions}>
+      {show && (
+        <DonutChart
+          winPercentage={Math.round(winRate)}
+          firstColor={firstColor}
+          secondColor={secondColor}
+          centerText={centerText}
+          chartClass={"chart__predictions"}
+        />
+      )}
       {predictions.length === 0 && <h2>No predictions available!</h2>}
       {predictions.map((prediction) => (
         <div className={defineClass(prediction)} key={prediction.id}>
