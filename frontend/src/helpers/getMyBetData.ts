@@ -3,8 +3,9 @@ import type { BetSlipPool } from "../typings/interfaces";
 export const getMyBetData = (betSlipPool: BetSlipPool[]) => {
   const yourBet = [];
   for (const bet of betSlipPool) {
+    const outcome = bet.uuid.replace(`${bet.id}-`, "");
     const betData = {
-      outcome: bet.uuid.replace(`${bet.id}-`, ""),
+      outcome: outcome === "nogoal" ? "no_goal" : outcome,
       odds: Number(bet.odds),
       matchId: bet.id,
     };
