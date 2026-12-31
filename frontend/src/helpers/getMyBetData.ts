@@ -5,13 +5,13 @@ export const getMyBetData = (betSlipPool: BetSlipPool[]) => {
   for (const bet of betSlipPool) {
     const outcome = bet.uuid.replace(`${bet.id}-`, "");
     const betData = {
-      outcome: outcome === "nogoal" ? "no_goal" : outcome,
+      outcome: outcome === "NOGOAL" ? "NO_GOAL" : outcome,
       odds: Number(bet.odds),
       matchId: bet.id,
     };
     yourBet.push(betData);
   }
-
+  console.log(yourBet);
   return yourBet;
 };
 
